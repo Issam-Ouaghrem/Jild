@@ -30,6 +30,24 @@ public class GatwayApplication {
                         .uri("lb://MARKETPLACE") )
                 .route("tannery",r->r.path("/api/tannery/**")
                         .uri("lb://TANNERY") )
+
+                //Swagger: /api-docs/{service} -> {service}/v3/api-docs
+                //(read by the central Swagger UI at /swagger-ui.html)
+                .route("declaration-docs",r->r.path("/api-docs/declaration")
+                        .filters(f->f.setPath("/v3/api-docs"))
+                        .uri("lb://DECLARATION") )
+                .route("campaign-docs",r->r.path("/api-docs/campaign")
+                        .filters(f->f.setPath("/v3/api-docs"))
+                        .uri("lb://CAMPAIGN") )
+                .route("collection-docs",r->r.path("/api-docs/collection")
+                        .filters(f->f.setPath("/v3/api-docs"))
+                        .uri("lb://COLLECTION") )
+                .route("marketplace-docs",r->r.path("/api-docs/marketplace")
+                        .filters(f->f.setPath("/v3/api-docs"))
+                        .uri("lb://MARKETPLACE") )
+                .route("tannery-docs",r->r.path("/api-docs/tannery")
+                        .filters(f->f.setPath("/v3/api-docs"))
+                        .uri("lb://TANNERY") )
                 .build();
     }
 }
