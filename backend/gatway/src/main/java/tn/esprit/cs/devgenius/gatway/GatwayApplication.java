@@ -22,6 +22,14 @@ public class GatwayApplication {
         return builder.routes()
                 .route("declaration",r->r.path("/api/declaration/**")
                         .uri("lb://DECLARATION") )
+                .route("campaign",r->r.path("/api/campaign/**")
+                        .uri("lb://CAMPAIGN") )
+                .route("collection",r->r.path("/api/collection/**")
+                        .uri("lb://COLLECTION") )
+                .route("marketplace",r->r.path("/api/marketplace/**")
+                        .uri("lb://MARKETPLACE") )
+                .route("tannery",r->r.path("/api/tannery/**")
+                        .uri("lb://TANNERY") )
                 .build();
     }
 }
