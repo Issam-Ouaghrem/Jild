@@ -1,0 +1,9 @@
+<div class="card" [class]="status()">
+  <div class="head">
+    <h3>{{ service().name }}</h3>
+    <span class="badge">{{ status() === 'loading' ? '…' : status() === 'up' ? 'UP' : 'DOWN' }}</span>
+  </div>
+  <code class="url">GET /api/{{ service().key }}/hello</code>
+  <p class="msg">{{ message() || 'Calling the gateway…' }}</p>
+  <button type="button" (click)="check()" [disabled]="status() === 'loading'">Retry</button>
+</div>

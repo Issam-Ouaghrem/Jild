@@ -1,0 +1,14 @@
+<aside class="sidebar">
+  <div class="brand">Jild</div>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Status</a>
+    @for (s of services; track s.key) {
+      <a [routerLink]="'/' + s.key" routerLinkActive="active">{{ s.name }}</a>
+    }
+  </nav>
+  <a class="swagger" [href]="swaggerUrl" target="_blank" rel="noopener">API docs (Swagger) ↗</a>
+</aside>
+
+<main class="content">
+  <router-outlet />
+</main>

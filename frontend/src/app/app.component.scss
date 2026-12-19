@@ -1,0 +1,24 @@
+:host { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #1f2430;
+  color: #cfd5df;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px;
+}
+.brand { font-size: 1.4rem; font-weight: 700; color: #fff; padding: 0 12px 20px; }
+nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+nav a, .swagger {
+  color: inherit;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  &:hover { background: #2b3242; color: #fff; }
+}
+nav a.active { background: #3a4357; color: #fff; }
+.swagger { font-size: .85rem; }
+
+.content { flex: 1; padding: 32px 40px; background: #f5f6f8; }
